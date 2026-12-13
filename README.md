@@ -116,3 +116,11 @@ The project is configured for professional deployment.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0A66C2?style=for-the-badge\&logo=linkedin\&logoColor=white)](https://www.linkedin.com/in/nouramaherelamin/)
 [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge\&logo=github\&logoColor=white)](https://github.com/nouramaherelamin)
+
+---
+
+## Project status
+
+**Where this came from.** Personal project.
+
+**What I checked.** All Python sources compile; the project was not run here, so there is no `db.sqlite3` in the repository and the database has to be created with `python manage.py migrate`.
