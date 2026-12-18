@@ -2,7 +2,9 @@
 {% load static %}
 
 {% block title %}
-    {% if archive_type == 'year' %}
+    {% if archive_type == 'all' %}
+        All Posts Archive
+    {% elif archive_type == 'year' %}
         Archive: {{ year }}
     {% else %}
         Archive: {{ month }}/{{ year }}
@@ -15,7 +17,9 @@
         <div class="col-md-8 mx-auto text-center">
             <h1 class="display-4 fw-bold mb-3">
                 <i class="fas fa-archive text-primary me-2"></i>
-                {% if archive_type == 'year' %}
+                {% if archive_type == 'all' %}
+                    All Posts
+                {% elif archive_type == 'year' %}
                     {{ year }}
                 {% else %}
                     {{ month }}/{{ year }}

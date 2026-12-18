@@ -1,5 +1,4 @@
 from django.contrib import admin
-from django.utils.html import format_html
 from .models import Post, Category, Comment
 
 @admin.register(Category)
@@ -26,7 +25,7 @@ class PostAdmin(admin.ModelAdmin):
             'fields': ('title', 'slug', 'author', 'category')
         }),
         ('Content', {
-            'fields': ('excerpt', 'content')
+            'fields': ('excerpt', 'content', 'image')
         }),
         ('Settings', {
             'fields': ('published', 'featured')

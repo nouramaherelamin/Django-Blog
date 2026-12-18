@@ -1,14 +1,13 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.contrib import messages
-from django.db.models import Q, Count, F
+from django.contrib.auth.models import User
+from django.db.models import Q, Count, F, Sum
 from django.http import JsonResponse, Http404
 from django.views.decorators.http import require_POST
-from django.views.decorators.csrf import csrf_exempt
 from django.utils import timezone
 from django.core.cache import cache
 from django.conf import settings
-import json
 from .models import Post, Category, Comment, Like
 from .forms import CommentForm
 
@@ -94,7 +93,6 @@ def home(request):
     ).exclude(featured=True).order_by('-created_date')[:5]
     
     # Site-wide stats for Hero section
-    from django.db.models import Sum
     total_site_views = Post.objects.aggregate(Sum('views_count'))['views_count__sum'] or 0
     total_site_posts = Post.objects.filter(published=True).count()
     total_site_categories = Category.objects.count()
@@ -274,7 +272,6 @@ def about(request):
     # Get site statistics
     stats = cache.get('site_stats')
     if stats is None:
-        from django.db.models import Sum
         total_views = Post.objects.aggregate(Sum('views_count'))['views_count__sum'] or 0
         stats = {
             'total_posts': Post.objects.filter(published=True).count(),
@@ -295,24 +292,6 @@ def about(request):
     }
     return render(request, 'blog/about.html', context)
 
-def explore(request):
-    posts = Post.objects.select_related('author', 'category').filter(
-        published=True
-    ).order_by('-created_date')
-
-    paginator = Paginator(posts, 12)
-    page_obj = paginator.get_page(request.GET.get('page'))
-
-    context = {
-        'page_obj': page_obj,
-        'total_posts': posts.count(),
-    }
-
-    return render(request, 'blog/explore.html', context)
-
-
-def contact(request):
-    return render(request, 'blog/contact.html')
 
 # AJAX Views for enhanced functionality
 
@@ -492,8 +471,6 @@ def archive_month(request, year, month):
 # Author profile view
 def author_posts(request, username):
     """Posts by specific author"""
-    from django.contrib.auth.models import User
-    
     author = get_object_or_404(User, username=username)
     posts = Post.objects.select_related('category').filter(
         author=author,

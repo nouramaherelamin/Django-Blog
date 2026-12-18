@@ -7,7 +7,7 @@
 <div class="container-fluid px-0">
     <!-- Hero Section -->
     {% if not search_query and not selected_category %}
-    <div class="hero-section text-white position-relative" style="background: url('{% if featured_posts %}{{ featured_posts.0.image.url }}{% else %}https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=2070{% endif %}') center/cover; padding: 120px 0;">
+    <div class="hero-section text-white position-relative" style="background: url('{% if featured_posts and featured_posts.0.image %}{{ featured_posts.0.image.url }}{% else %}https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=2070{% endif %}') center/cover; padding: 120px 0;">
         <div class="container position-relative z-1 reveal-up">
             <div class="row align-items-center">
                 <div class="col-lg-7 mb-5 mb-lg-0">
@@ -197,7 +197,7 @@
                                                     <small class="fw-medium text-muted"><i class="far fa-calendar-alt me-1"></i> {{ post.created_date|date:"M d" }}</small>
                                                 </div>
                                                 <div>
-                                                    <small class="fw-medium text-muted"><i class="far fa-eye me-1"></i> {{ post.views|default:0 }}</small>
+                                                    <small class="fw-medium text-muted"><i class="far fa-eye me-1"></i> {{ post.views_count|default:0 }}</small>
                                                 </div>
                                             </div>
                                             <a href="{% url 'blog:post_detail' post.slug %}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
