@@ -1,0 +1,8 @@
+asgiref==3.9.1
+Django==5.2.5
+gunicorn==26.2.0
+pillow==11.3.0
+python-dotenv==1.0.1
+sqlparse==0.5.3
+tzdata==2025.2
+whitenoise==6.12.0
