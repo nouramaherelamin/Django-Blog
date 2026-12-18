@@ -53,10 +53,6 @@ This project addresses those gaps by providing a clean, maintainable Django publ
 ![Homepage Full Layout](docs/screenshots/homepage-wide.png)
 *Full desktop view of the homepage showing live site statistics (total views, published posts, categories), featured articles, category/sort controls, grid/list toggle, and the cached sidebar inclusion tag.*
 
-### Homepage — Hero Section & Navigation
-![Homepage Hero Section](docs/screenshots/homepage-hero.png)
-*Sticky navigation bar with live search input, theme toggle, hero call-to-action buttons, and animated metric cards.*
-
 > **Note on Additional Views:** All application routes (`/`, `/post/<slug>/`, `/explore/`, `/about/`, `/archive/`, `/contact/`, `/category/<id>/`, `/author/<username>/`, and AJAX endpoints) were verified locally with HTTP 200 responses. Additional live browser screenshots could not be captured in this environment because Chrome DevTools remote debugging was not active; existing verified homepage screenshots are preserved in `docs/screenshots/`.
 
 ---
@@ -293,10 +289,13 @@ The test suite in `blog/tests.py` verifies:
 
 <div align="center">
 
-**Noura Maher Elamin**
+  **Noura Maher Elamin**
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nouramaherelamin/)
-
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/nouramaherelamin)
+  <a href="https://www.linkedin.com/in/nouramaherelamin/">
+    <img src="https://img.shields.io/badge/LinkedIn-Profile-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
+  </a>
+  <a href="https://github.com/nouramaherelamin">
+    <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
+  </a>
 
 </div>
